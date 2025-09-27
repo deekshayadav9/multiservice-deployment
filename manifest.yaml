@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backendauth-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: backendauth
+  template:
+    metadata:
+      labels:
+        app: backendauth
+    spec:
+      containers:
+      - name: backendauth
+        image: deekshaydv9/backendauth:latest
+        ports:
+        - containerPort: 3000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backendauth-service
+spec:
+  selector:
+    app: backendauth
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 3000
+  type: ClusterIP
